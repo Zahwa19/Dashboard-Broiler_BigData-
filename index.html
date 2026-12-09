@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>PT. Maysura Berkah Sejahtera - Dashboard Broiler</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3.3">
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] min-h-screen antialiased">
+
+  <!-- PORTAL LOGIN -->
+  <section id="portalLoginView" class="min-h-screen flex items-center justify-center p-4 bg-[#F8FAFC]">
+    <div class="login-card space-y-6">
+      <div class="text-center space-y-3">
+        <div class="w-12 h-12 rounded-xl bg-[#78350F] text-white font-bold text-base flex items-center justify-center tracking-wider mx-auto">
+          MBS
+        </div>
+        <h1 class="text-lg font-semibold text-[#0F172A] leading-snug">
+          PT. Maysura Berkah Sejahtera
+        </h1>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 text-xs">
+        <div>
+          <label for="loginUsername" class="block font-medium text-[#475569] mb-1.5">Username</label>
+          <input type="text" id="loginUsername" value="Peternak Mitra (Armi A.)" readonly class="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] font-medium cursor-not-allowed outline-none">
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block font-medium text-[#475569] mb-1.5">Password</label>
+          <input type="password" id="loginPassword" value="mbs2026" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] font-medium focus:border-[#78350F] focus:ring-2 focus:ring-[#78350F]/15 outline-none">
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#78350F] hover:bg-[#5C280B] text-white font-semibold text-xs transition cursor-pointer">
+          Login
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LAYOUT UTAMA -->
+  <div id="mainAppLayout" class="hidden">
+
+    <!-- SIDEBAR NAVIGASI -->
+    <aside id="sidebarNav" class="no-print">
+      <div>
+        <div class="px-5 py-5 border-b border-[#E2E8F0] flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#78350F] flex items-center justify-center text-white font-bold text-xs tracking-wider shrink-0">
+            MBS
+          </div>
+          <span class="text-sm font-bold text-[#0F172A] tracking-tight leading-tight">
+            PT. MBS Broiler
+          </span>
+        </div>
+
+        <nav class="p-3 space-y-1" id="sidebarMenuList">
+          <button type="button" onclick="switchView('dashboard')" id="nav-btn-dashboard" class="sidebar-nav-btn sidebar-item-active">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Dashboard Utama</span>
+          </button>
+
+          <button type="button" onclick="switchView('input')" id="nav-btn-input" class="sidebar-nav-btn">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span>Pencatatan Harian</span>
+          </button>
+
+          <button type="button" onclick="switchView('standar')" id="nav-btn-standar" class="sidebar-nav-btn">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>Standar Acuan</span>
+          </button>
+
+          <button type="button" onclick="switchView('ovk')" id="nav-btn-ovk" class="sidebar-nav-btn">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span>Jadwal OVK &amp; Vaksin</span>
+          </button>
+
+          <button type="button" onclick="switchView('rhpp')" id="nav-btn-rhpp" class="sidebar-nav-btn">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Laporan Panen (RHPP)</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-[#E2E8F0]">
+        <button type="button" onclick="handleLogout()" class="w-full py-2 px-3 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#475569] text-xs font-medium flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content-wrapper">
+      <!-- HEADER STICKY -->
+      <header class="sticky-top-header no-print">
+        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h1 id="activePageTitle" class="text-xl font-bold text-[#0F172A] tracking-tight m-0">
+            Dashboard Utama
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="headerCycleStatusBadge" class="cycle-status-pill cycle-status-active">
+              <span class="pulse-dot"></span>
+              <span>Siklus Aktif · Marawola</span>
+            </span>
+
+            <select id="globalFilterPeriode" aria-label="Pilih Periode" onchange="handleGlobalFilterChange()" class="text-xs font-medium px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] focus:border-[#78350F] outline-none cursor-pointer shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <option value="p4" selected>Periode 4 (Aktif Berjalan)</option>
+              <option value="p1">Periode 1 (Selesai Panen)</option>
+              <option value="p2">Periode 2 (Selesai Panen)</option>
+              <option value="p3">Periode 3 (Selesai Panen)</option>
+              <option value="all">Semua Periode (Komparasi)</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-5 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- DASHBOARD UTAMA -->
+        <section id="view-dashboard" class="content-view flex flex-col gap-6">
+
+          <!-- KARTU KPI -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Ayam Hidup</span>
+                <span class="kpi-icon-badge kpi-icon-emerald" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="cardVal-ayam">2.439 <span class="kpi-value-unit">ekor</span></div>
+              <span class="kpi-badge kpi-badge-emerald" id="cardBadge-ayam">Baik · 97,6% hidup</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Bobot Sampling</span>
+                <span class="kpi-icon-badge kpi-icon-amber" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="cardVal-berat">1.220 <span class="kpi-value-unit">gram</span></div>
+              <span class="kpi-badge kpi-badge-emerald" id="cardBadge-berat">Target · 100,5%</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Efisiensi Pakan (FCR)</span>
+                <span class="kpi-icon-badge kpi-icon-emerald" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="cardVal-fcr">1,18 <span class="kpi-value-unit">FCR</span></div>
+              <span class="kpi-badge kpi-badge-emerald" id="cardBadge-fcr">Hemat 0,12 poin</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Stok Pakan Sisa</span>
+                <span class="kpi-icon-badge kpi-icon-amber" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="cardVal-stok">18,8 <span class="kpi-value-unit">sak</span></div>
+              <span class="kpi-badge kpi-badge-emerald" id="cardBadge-stok">Aman · ~3,2 hari</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Cuaca &amp; Heat Stress</span>
+                <span class="kpi-icon-badge kpi-icon-blue" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="cardVal-cuaca">28,8°C <span class="kpi-value-unit">75% RH</span></div>
+              <span class="kpi-badge kpi-badge-amber" id="cardBadge-cuaca">THI 80,3 · Waspada</span>
+            </div>
+          </div>
+
+          <!-- TAB GRAFIK -->
+          <div id="chartCategoryTabsBar" class="pill-tabs-bar no-print">
+            <button type="button" id="tab-btn-bobot" onclick="switchChartTab('bobot')" class="chart-tab-btn active-tab">Bobot</button>
+            <button type="button" id="tab-btn-pakan" onclick="switchChartTab('pakan')" class="chart-tab-btn">Pakan &amp; FCR</button>
+            <button type="button" id="tab-btn-kesehatan" onclick="switchChartTab('kesehatan')" class="chart-tab-btn">Mortalitas</button>
+            <button type="button" id="tab-btn-stok" onclick="switchChartTab('stok')" class="chart-tab-btn">Stok Gudang</button>
+            <button type="button" id="tab-btn-panen" onclick="switchChartTab('panen')" class="chart-tab-btn">Panen ML</button>
+            <button type="button" id="tab-btn-siklus" onclick="switchChartTab('siklus')" class="chart-tab-btn">Siklus</button>
+          </div>
+
+          <!-- TAB 1: BOBOT (5 GRAFIK) -->
+          <div id="tab-panel-bobot" class="tab-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- Grafik #01 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #01 · LINE &amp; SCATTER CHART</span>
+                  <h4 class="chart-title">1. Kurva Bobot Nyata vs Standar PT MBS</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c1_growth"></canvas></div>
+                <div class="chart-explanation-box">
+                  Membandingkan pertumbuhan bobot sampling aktual di kandang terhadap kurva standar harian MB-JAPFA untuk memastikan bobot ayam tetap berada di atas target umur.
+                </div>
+              </div>
+
+              <!-- Grafik #02 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #02 · BAR &amp; LINE COMBO CHART</span>
+                  <h4 class="chart-title">2. Pertambahan Bobot Harian (ADG)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c2_adg"></canvas></div>
+                <div class="chart-explanation-box">
+                  Mengukur kecepatan pertambahan bobot harian (ADG) dalam gram per hari guna mendeteksi dini perlambatan nafsu makan pada setiap fase pertumbuhan.
+                </div>
+              </div>
+
+              <!-- Grafik #03 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #03 · DIVERGING BAR CHART</span>
+                  <h4 class="chart-title">3. Deviasi / Selisih Bobot Terhadap Target (Gram)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c3_pctGrowth"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menampilkan selisih positif atau negatif bobot aktual terhadap target standar (gram) agar peternak langsung melihat besarnya keunggulan atau ketertinggalan bobot.
+                </div>
+              </div>
+
+              <!-- Grafik #04 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #04 · AREA CHART (FILLED LINE)</span>
+                  <h4 class="chart-title">4. Laju Pertumbuhan Bobot Kumulatif per Fase</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c4_weeklyBw"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menggambarkan akumulasi bobot badan ayam di seluruh fase pemeliharaan (Starter, Grower, dan Finisher) dari hari pertama hingga masa panen.
+                </div>
+              </div>
+
+              <!-- Grafik #05 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #05 · GROUPED BAR CHART</span>
+                  <h4 class="chart-title">5. Perbandingan Bobot Titik Kritis Mingguan (H7–H42)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c5_uniformity"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menyandingkan capaian bobot aktual dan standar pada titik evaluasi kritis akhir minggu (H7 hingga H42) sebagai dasar evaluasi mingguan PPL.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 2: PAKAN & FCR (5 GRAFIK) -->
+          <div id="tab-panel-pakan" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- Grafik #06 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #06 · DUAL-LINE CHART</span>
+                  <h4 class="chart-title">6. Konsumsi Pakan Harian Aktual vs Standar (Sak)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c6_dailyFeed"></canvas></div>
+                <div class="chart-explanation-box">
+                  Memantau jumlah sak pakan yang dihabiskan ayam setiap hari dibandingkan jatah standar harian guna mencegah pemborosan pakan sejak dini.
+                </div>
+              </div>
+
+              <!-- Grafik #07 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #07 · STACKED BAR CHART</span>
+                  <h4 class="chart-title">7. Komposisi Akumulasi Pakan per Jenis Fase</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c7_perBirdFeed"></canvas></div>
+                <div class="chart-explanation-box">
+                  Memetakan komposisi total pakan yang dikonsumsi berdasarkan jenis pakan per fase (Starter, Grower, dan Finisher) setiap minggunya.
+                </div>
+              </div>
+
+              <!-- Grafik #08 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #08 · STEPPED LINE CHART</span>
+                  <h4 class="chart-title">8. Pergerakan Rasio Konversi Pakan (FCR) Harian</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c8_cumFeed"></canvas></div>
+                <div class="chart-explanation-box">
+                  Melacak pergerakan rasio konversi pakan (FCR) kumulatif harian terhadap garis batas maksimal toleransi kontrak PT. MBS sebesar 1,79.
+                </div>
+              </div>
+
+              <!-- Grafik #09 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #09 · HORIZONTAL BAR CHART</span>
+                  <h4 class="chart-title">9. Efisiensi &amp; Selisih Pemakaian Pakan Mingguan (Sak)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c9_fcr"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menghitung selisih penghematan atau kelebihan pemakaian pakan (dalam satuan sak) pada setiap minggu dibandingkan alokasi standar.
+                </div>
+              </div>
+
+              <!-- Grafik #10 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #10 · SCATTER PLOT (KORELASI)</span>
+                  <h4 class="chart-title">10. Korelasi Total Pakan Masuk vs Kenaikan Bobot</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c10_diffFcr"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menunjukkan hubungan korelasi antara total pakan yang masuk ke tubuh ayam dengan kenaikan bobot badan untuk menguji konsistensi efisiensi pakan.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 3: MORTALITAS (5 GRAFIK) -->
+          <div id="tab-panel-kesehatan" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- Grafik #11 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #11 · MIXED BAR &amp; LINE CHART</span>
+                  <h4 class="chart-title">11. Ayam Mati Harian (Ekor) vs Persentase Deplesi (%)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c11_dailyDeath"></canvas></div>
+                <div class="chart-explanation-box">
+                  Membandingkan jumlah kematian ayam harian (batang) dengan persentase kumulatif deplesi (garis) agar tingkat kematian tetap terkendali di bawah batas wajar.
+                </div>
+              </div>
+
+              <!-- Grafik #12 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #12 · DOUGHNUT CHART</span>
+                  <h4 class="chart-title">12. Proporsi Penyebab Kematian &amp; Populasi Hidup</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c12_depletion"></canvas></div>
+                <div class="chart-explanation-box">
+                  Memisahkan proporsi penyusutan populasi antara ayam yang mati alami di kandang dengan ayam afkir (culling) yang diseleksi karena kerdil atau sakit.
+                </div>
+              </div>
+
+              <!-- Grafik #13 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #13 · AREA SPLINE CHART</span>
+                  <h4 class="chart-title">13. Kurva Penyusutan Populasi Ayam Hidup (Ekor)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c13_liveBirds"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menggambarkan kurva penurunan jumlah populasi ayam hidup dari populasi awal masuk kandang hingga estimasi jumlah ayam siap panen.
+                </div>
+              </div>
+
+              <!-- Grafik #14 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #14 · MULTI-AXIS LINE CHART</span>
+                  <h4 class="chart-title">14. Pengaruh Suhu (°C) &amp; Kelembapan RH (%) Harian</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c14_survival"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menganalisis keterkaitan perubahan suhu (°C) dan kelembapan udara kandang (RH%) terhadap angka kematian harian untuk mengantisipasi stres panas (heat stress).
+                </div>
+              </div>
+
+              <!-- Grafik #15 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #15 · POLAR AREA CHART</span>
+                  <h4 class="chart-title">15. Distribusi Intensitas Pemberian Program OVK &amp; Vaksin</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c15_culling"></canvas></div>
+                <div class="chart-explanation-box">
+                  Memetakan proporsi hari pemberian program suplemen, vitamin, dan vaksinasi (OVK) sepanjang siklus pemeliharaan untuk menjaga imunitas ayam.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 4: STOK GUDANG (4 GRAFIK) -->
+          <div id="tab-panel-stok" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- Grafik #16 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #16 · LINE WITH THRESHOLD ZONE</span>
+                  <h4 class="chart-title">16. Sisa Stok Pakan di Kandang (Sak)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c16_stock"></canvas></div>
+                <div class="chart-explanation-box">
+                  Memantau fluktuasi sisa stok pakan di gudang setiap hari lengkap dengan garis batas aman minimum 3 sak sebagai peringatan pemesanan pakan baru.
+                </div>
+              </div>
+
+              <!-- Grafik #17 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #17 · CLUSTERED COLUMN CHART</span>
+                  <h4 class="chart-title">17. Arus Masuk Pakan vs Pemakaian</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c17_flow"></canvas></div>
+                <div class="chart-explanation-box">
+                  Membandingkan volume kiriman pakan dari pabrik (TRM) dengan volume pakan yang terpakai di kandang (ACT) pada setiap minggu.
+                </div>
+              </div>
+
+              <!-- Grafik #18 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #18 · WATERFALL / FLOATING BAR CHART</span>
+                  <h4 class="chart-title">18. Neraca Alur Stok Pakan Mingguan (Sak)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c18_stockDays"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menampilkan neraca keluar-masuk stok pakan mingguan mulai dari saldo awal, penambahan kiriman masuk, pengurangan pemakaian, hingga sisa akhir.
+                </div>
+              </div>
+
+              <!-- Grafik #19 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #19 · GAUGE / SEMI-DOUGHNUT CHART</span>
+                  <h4 class="chart-title">19. Indikator Ketahanan &amp; Kapasitas Stok Gudang</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c19_feedType"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menunjukkan persentase kapasitas pakan yang tersisa di gudang saat ini beserta estimasi ketahanan stok untuk beberapa hari ke depan.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 5: PANEN ML (4 GRAFIK) -->
+          <div id="tab-panel-panen" class="tab-panel hidden space-y-5">
+            <div class="flex justify-end no-print">
+              <div class="bg-white px-4 py-2 rounded-lg border border-[#E2E8F0] flex items-center gap-3 text-xs">
+                <span class="font-medium text-[#475569]">Target Umur Panen:</span>
+                <input type="range" id="panenAgeSlider" min="28" max="42" value="42" oninput="onHarvestAgeSliderChange(this.value)" class="w-28 accent-[#78350F] cursor-pointer">
+                <span class="font-bold text-[#78350F] min-w-[48px] text-right"><span id="sliderAgeText">42</span> Hari</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- Grafik #20 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #20 · CONFIDENCE BAND LINE CHART</span>
+                  <h4 class="chart-title">20. Proyeksi Pertumbuhan Bobot Panen (H1–H42)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c20_projBw"></canvas></div>
+                <div class="chart-explanation-box">
+                  Memproyeksikan lintasan bobot panen hingga hari ke-42 berdasarkan tren performa berjalan, dilengkapi rentang skenario optimis (+2,5%) dan pesimis (-2,5%).
+                </div>
+              </div>
+
+              <!-- Grafik #21 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #21 · FORECAST TRAJECTORY LINE</span>
+                  <h4 class="chart-title">21. Proyeksi Pergerakan FCR Akhir Hingga Masa Panen</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c21_ipMatrix"></canvas></div>
+                <div class="chart-explanation-box">
+                  Menyambungkan kurva FCR aktual hari berjalan dengan proyeksi lintasan FCR akhir hingga masa panen dibandingkan batas toleransi 1,79.
+                </div>
+              </div>
+
+              <!-- Grafik #22 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #22 · BULLET / TARGET BAR CHART</span>
+                  <h4 class="chart-title">22. Estimasi Tonase Panen (Kg) Terhadap Target Kontrak</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c22_feedCostKg"></canvas></div>
+                <div class="chart-explanation-box">
+                  Membandingkan proyeksi total berat panen keseluruhan kandang (kg) terhadap target tonase kontrak kemitraan PT. MBS.
+                </div>
+              </div>
+
+              <!-- Grafik #23 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #23 · MULTI-SCENARIO BAR CHART</span>
+                  <h4 class="chart-title">23. Simulasi Perbandingan Panen Dini (H35), Normal (H40), &amp; Maksimal (H42)</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c23_scenarios"></canvas></div>
+                <div class="chart-explanation-box">
+                  Mensimulasikan perbandingan bobot rata-rata, total tonase, dan skor Indeks Performa (IP) pada opsi panen dini (H35), normal (H40), dan maksimal (H42).
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 6: SIKLUS (2 GRAFIK) -->
+          <div id="tab-panel-siklus" class="tab-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- Grafik #24 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #24 · RADAR CHART</span>
+                  <h4 class="chart-title">24. Evaluasi Kinerja Multi-Parameter Antar-Periode</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c24_cycleFcr"></canvas></div>
+                <div class="chart-explanation-box">
+                  Mengevaluasi kinerja antar-periode pemeliharaan secara menyeluruh pada lima indikator utama: bobot akhir, efisiensi FCR, daya hidup, skor IP, dan ketahanan cuaca.
+                </div>
+              </div>
+
+              <!-- Grafik #25 -->
+              <div class="chart-card">
+                <div>
+                  <span class="chart-kicker">GRAFIK #25 · LOLLIPOP / BAR &amp; TARGET LINE CHART</span>
+                  <h4 class="chart-title">25. Perbandingan Skor Keberhasilan (IP) Antar-Periode</h4>
+                </div>
+                <div class="chart-canvas-wrap"><canvas id="c25_cycleIp"></canvas></div>
+                <div class="chart-explanation-box">
+                  Membandingkan capaian skor Indeks Performa (IP) antar-siklus pemeliharaan terhadap standar kelulusan panen baik (skor minimal 350).
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+        <!-- LOGBOOK 42 HARI -->
+        <section id="view-input" class="content-view hidden flex flex-col gap-6">
+
+          <!-- Baris Atas: Status Simpan + 3 Tombol Aksi Utama -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span id="saveStatusIndicator" class="text-xs font-medium text-[#047857] bg-[#ECFDF5] px-3 py-1.5 rounded-full">
+                Tersimpan otomatis
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="saveManualData()" class="px-4 py-2 rounded-lg bg-[#78350F] hover:bg-[#5C280B] text-white text-xs font-semibold transition cursor-pointer">
+                Simpan Data
+              </button>
+              <button type="button" onclick="exportToCSV()" class="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-semibold transition cursor-pointer">
+                Ekspor CSV
+              </button>
+              <button type="button" onclick="exportToJSON()" class="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-semibold transition cursor-pointer">
+                Backup JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Pill Tabs Minggu 1 s/d Minggu 6 -->
+          <div id="logbookWeekTabs" class="pill-tabs-bar">
+            <button type="button" id="week-tab-1" onclick="switchLogbookWeek(1)" class="week-tab-btn">Minggu 1</button>
+            <button type="button" id="week-tab-2" onclick="switchLogbookWeek(2)" class="week-tab-btn">Minggu 2</button>
+            <button type="button" id="week-tab-3" onclick="switchLogbookWeek(3)" class="week-tab-btn">Minggu 3</button>
+            <button type="button" id="week-tab-4" onclick="switchLogbookWeek(4)" class="week-tab-btn active-tab">Minggu 4</button>
+            <button type="button" id="week-tab-5" onclick="switchLogbookWeek(5)" class="week-tab-btn">Minggu 5</button>
+            <button type="button" id="week-tab-6" onclick="switchLogbookWeek(6)" class="week-tab-btn">Minggu 6</button>
+          </div>
+
+          <!-- Kontainer Tabel Harian -->
+          <div id="recordingSheetContainer"></div>
+
+          <!-- Aksi Pendukung (Pulihkan JSON & Reset) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-[#64748B]">
+            <span>Kolom berlatar abu-abu lembut (Sisa Stok, Ayam Hidup, Deplesi %) dihitung otomatis oleh sistem.</span>
+            <div class="flex items-center gap-3">
+              <label class="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#475569] font-medium cursor-pointer transition">
+                Impor JSON
+                <input type="file" accept=".json" onchange="importFromJSON(event)" class="hidden">
+              </label>
+              <button type="button" onclick="resetToInitialDataPrompt()" class="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#FFF1F2] text-[#BE123C] font-medium transition cursor-pointer">
+                Reset Data Awal
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 3: STANDAR ACUAN & KALKULATOR SIMULASI FCR / IP     -->
+        <!-- ======================================================== -->
+        <section id="view-standar" class="content-view hidden flex flex-col gap-6">
+
+          <!-- Kalkulator Simulasi Cepat FCR & IP Panen -->
+          <div class="bg-white border border-[#E2E8F0] rounded-[14px] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5">
+            <div class="border-b border-[#F1F5F9] pb-3">
+              <h2 class="text-base font-semibold text-[#0F172A] m-0">Kalkulator Simulasi Cepat FCR &amp; Indeks Performa (IP) Panen</h2>
+              <p class="text-xs text-[#64748B] mt-1 mb-0">Uji skenario hasil panen secara bebas tanpa mengubah data pencatatan kandang.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              <!-- Form Input Kiri -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label for="simPopAwal" class="block font-medium text-[#475569] mb-1.5">Populasi Awal (Ekor)</label>
+                  <input type="number" id="simPopAwal" value="2500" min="1" oninput="calculateQuickSim()" class="recording-cell-input font-mono">
+                </div>
+                <div>
+                  <label for="simAyamPanen" class="block font-medium text-[#475569] mb-1.5">Jumlah Ayam Panen (Ekor)</label>
+                  <input type="number" id="simAyamPanen" value="2439" min="1" oninput="calculateQuickSim()" class="recording-cell-input font-mono">
+                </div>
+                <div>
+                  <label for="simTotalBobot" class="block font-medium text-[#475569] mb-1.5">Total Bobot Panen (Kg)</label>
+                  <input type="number" id="simTotalBobot" value="6386" min="1" step="0.1" oninput="calculateQuickSim()" class="recording-cell-input font-mono">
+                </div>
+                <div>
+                  <label for="simTotalPakan" class="block font-medium text-[#475569] mb-1.5">Total Pakan Terpakai (Sak · 50 kg/sak)</label>
+                  <input type="number" id="simTotalPakan" value="228" min="0" step="0.1" oninput="calculateQuickSim()" class="recording-cell-input font-mono">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="simUmurPanen" class="block font-medium text-[#475569] mb-1.5">Umur Panen (Hari)</label>
+                  <input type="number" id="simUmurPanen" value="42" min="1" max="60" oninput="calculateQuickSim()" class="recording-cell-input font-mono">
+                </div>
+              </div>
+
+              <!-- Hasil Skor Otomatis Kanan -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex flex-col justify-between gap-2">
+                  <span class="text-xs font-medium text-[#64748B]">Daya Hidup / Livability</span>
+                  <div id="simOutLivability" class="text-xl font-bold text-[#0F172A] font-mono">97,56%</div>
+                  <span class="text-[11px] text-[#64748B]">Rasio ayam hidup saat panen</span>
+                </div>
+
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex flex-col justify-between gap-2">
+                  <span class="text-xs font-medium text-[#64748B]">Bobot Rata-Rata per Ekor</span>
+                  <div id="simOutAvgBw" class="text-xl font-bold text-[#0F172A] font-mono">2,62 kg</div>
+                  <span class="text-[11px] text-[#64748B]">Rata-rata berat hidup panen</span>
+                </div>
+
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex flex-col justify-between gap-2">
+                  <span class="text-xs font-medium text-[#64748B]">Nilai FCR Aktual</span>
+                  <div id="simOutFcr" class="text-xl font-bold text-[#0F172A] font-mono">1,79</div>
+                  <span id="simOutFcrBadge" class="kpi-badge kpi-badge-emerald">Efisien</span>
+                </div>
+
+                <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex flex-col justify-between gap-2">
+                  <span class="text-xs font-medium text-[#64748B]">Skor Indeks Performa (IP)</span>
+                  <div id="simOutIp" class="text-xl font-bold text-[#0F172A] font-mono">340,7</div>
+                  <span id="simOutIpBadge" class="kpi-badge kpi-badge-emerald">Baik</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Pedoman Standar Strain MB 202 Platinum (H1 - H42) -->
+          <div class="table-shell">
+            <div class="px-6 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-semibold text-[#0F172A] m-0">Pedoman Standar Strain MB 202 Platinum (Hari ke-1 s/d ke-42)</h2>
+                <p class="text-xs text-[#64748B] mt-0.5 mb-0">Acuan resmi PT. Maysura Berkah Sejahtera untuk populasi awal 2.500 ekor.</p>
+              </div>
+
+              <div id="standarPhaseTabs" class="pill-tabs-bar">
+                <button type="button" id="phase-tab-all" onclick="switchStandarPhase('all')" class="week-tab-btn active-tab">Semua Fase</button>
+                <button type="button" id="phase-tab-starter" onclick="switchStandarPhase('starter')" class="week-tab-btn">Starter</button>
+                <button type="button" id="phase-tab-grower" onclick="switchStandarPhase('grower')" class="week-tab-btn">Grower</button>
+                <button type="button" id="phase-tab-finisher" onclick="switchStandarPhase('finisher')" class="week-tab-btn">Finisher</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse logbook-table">
+                <thead>
+                  <tr>
+                    <th class="text-center">Umur Hari</th>
+                    <th>Fase Pemeliharaan</th>
+                    <th class="text-right">Standar Pakan Harian (Sak)</th>
+                    <th class="text-right">Akumulasi Pakan (Sak)</th>
+                    <th class="text-right">Target Bobot Badan (Gram)</th>
+                    <th class="text-right">Batas Standar FCR</th>
+                  </tr>
+                </thead>
+                <tbody id="standarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 4: JADWAL OVK & VAKSIN                              -->
+        <!-- ======================================================== -->
+        <section id="view-ovk" class="content-view hidden flex flex-col gap-6">
+
+          <!-- 3 Kartu Protokol Vaksinasi Utama PT. MBS -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white border border-[#E2E8F0] rounded-[14px] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Protokol Vaksin 1</span>
+                <h3 class="text-sm font-semibold text-[#0F172A] m-0">Vaksin ND-IB (Tetes Mata / Hidung)</h3>
+                <p class="text-xs text-[#475569] leading-relaxed m-0">
+                  Pemberian pada umur Hari ke-4 untuk pencegahan penyakit Newcastle Disease (ND) dan Infectious Bronchitis (IB).
+                </p>
+              </div>
+              <span class="kpi-badge kpi-badge-emerald">Jadwal Wajib · Hari ke-4</span>
+            </div>
+
+            <div class="bg-white border border-[#E2E8F0] rounded-[14px] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Protokol Vaksin 2</span>
+                <h3 class="text-sm font-semibold text-[#0F172A] m-0">Vaksin Gumboro / IBD (Air Minum)</h3>
+                <p class="text-xs text-[#475569] leading-relaxed m-0">
+                  Aplikasi melalui air minum pada umur Hari ke-12 dan booster Hari ke-18 untuk mencegah infeksi bursa (Gumboro).
+                </p>
+              </div>
+              <span class="kpi-badge kpi-badge-amber">Jadwal Wajib · H-12 &amp; H-18</span>
+            </div>
+
+            <div class="bg-white border border-[#E2E8F0] rounded-[14px] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Protokol Brooding</span>
+                <h3 class="text-sm font-semibold text-[#0F172A] m-0">Program Brooding &amp; Anti-Stress</h3>
+                <p class="text-xs text-[#475569] leading-relaxed m-0">
+                  Pemberian Super Elektrolit, larutan gula merah, dan multivitamin asam amino pada masa adaptasi awal DOC.
+                </p>
+              </div>
+              <span class="kpi-badge kpi-badge-neutral">Periode Awal · Hari 1 s/d 5</span>
+            </div>
+          </div>
+
+          <!-- Tabel Rekapitulasi Pemberian OVK & Vaksin Aktual -->
+          <div class="table-shell">
+            <div class="px-6 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-semibold text-[#0F172A] m-0">Rekapitulasi Pemberian OVK &amp; Vaksin Siklus Aktif</h2>
+                <p id="ovkPeriodSubtitle" class="text-xs text-[#64748B] mt-0.5 mb-0">Data aktual dan terjadwal dari catatan harian periode terpilih.</p>
+              </div>
+
+              <div id="ovkFilterTabs" class="pill-tabs-bar">
+                <button type="button" id="ovk-tab-all" onclick="switchOvkFilter('all')" class="week-tab-btn active-tab">Semua</button>
+                <button type="button" id="ovk-tab-vaksin" onclick="switchOvkFilter('vaksin')" class="week-tab-btn">Vaksinasi</button>
+                <button type="button" id="ovk-tab-vitamin" onclick="switchOvkFilter('vitamin')" class="week-tab-btn">Vitamin &amp; Elektrolit</button>
+                <button type="button" id="ovk-tab-air" onclick="switchOvkFilter('air')" class="week-tab-btn">Air Putih / Istirahat</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse logbook-table">
+                <thead>
+                  <tr>
+                    <th class="text-center w-20">Hari ke-</th>
+                    <th class="w-32">Tanggal</th>
+                    <th class="w-28">Fase</th>
+                    <th>Jenis OVK / Vaksin Diberikan</th>
+                    <th class="w-36">Status Pelaksanaan</th>
+                    <th>Catatan Teknis Kandang</th>
+                  </tr>
+                </thead>
+                <tbody id="ovkTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 5: LAPORAN PANEN (RHPP)                             -->
+        <!-- ======================================================== -->
+        <section id="view-rhpp" class="content-view hidden flex flex-col gap-6">
+
+          <!-- Tombol Cetak / Simpan PDF di Pojok Kanan Atas -->
+          <div class="flex items-center justify-between gap-4 no-print">
+            <span id="rhppModeBadge" class="kpi-badge kpi-badge-neutral">Mode Proyeksi Tutup Buku H-42</span>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-[#78350F] hover:bg-[#5C280B] text-white text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>Cetak / Simpan PDF</span>
+            </button>
+          </div>
+
+          <!-- Lembar Resmi RHPP Siap Cetak -->
+          <div class="rhpp-sheet bg-white border border-[#E2E8F0] rounded-[14px] p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-6">
+
+            <!-- Header Dokumen -->
+            <div class="border-b-2 border-[#0F172A] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-lg bg-[#78350F] text-white font-bold text-sm flex items-center justify-center tracking-wider shrink-0">
+                  MBS
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-[#0F172A] uppercase tracking-tight m-0">
+                    REKAPITULASI HASIL PEMELIHARAAN PETERNAK (RHPP)
+                  </h2>
+                  <p class="text-xs font-semibold text-[#475569] uppercase tracking-wide mt-0.5 mb-0">
+                    PT. MAYSURA BERKAH SEJAHTERA
+                  </p>
+                </div>
+              </div>
+              <div class="text-xs text-[#475569] sm:text-right">
+                <div>Tanggal Cetak: <span id="rhppPrintDate" class="font-semibold text-[#0F172A]">-</span></div>
+                <div id="rhppDocStatus" class="font-semibold text-[#78350F] mt-0.5">-</div>
+              </div>
+            </div>
+
+            <!-- Identitas Kandang & Siklus -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 text-xs">
+              <div>
+                <div class="text-[#64748B]">Nama Mitra</div>
+                <div class="font-semibold text-[#0F172A] mt-0.5">Armi A.</div>
+              </div>
+              <div>
+                <div class="text-[#64748B]">Lokasi Kandang</div>
+                <div class="font-semibold text-[#0F172A] mt-0.5">Marawola, Kab. Sigi</div>
+              </div>
+              <div>
+                <div class="text-[#64748B]">PPL Lapangan</div>
+                <div class="font-semibold text-[#0F172A] mt-0.5">Hamdan</div>
+              </div>
+              <div>
+                <div class="text-[#64748B]">Strain DOC</div>
+                <div class="font-semibold text-[#0F172A] mt-0.5">MB-JAPFA</div>
+              </div>
+              <div>
+                <div class="text-[#64748B]">Periode Aktif</div>
+                <div id="rhppPeriodeName" class="font-semibold text-[#0F172A] mt-0.5">Periode 4</div>
+              </div>
+              <div>
+                <div class="text-[#64748B]">Populasi Awal</div>
+                <div id="rhppPopAwal" class="font-semibold text-[#0F172A] mt-0.5">2.500 Ekor</div>
+              </div>
+            </div>
+
+            <!-- Tabel Ringkasan Kinerja Siklus (Aktual & Proyeksi H-42) -->
+            <div class="space-y-2">
+              <h3 class="text-sm font-semibold text-[#0F172A] m-0">Ringkasan Kinerja Siklus (Perbandingan Standar PT. MBS vs Capaian / Proyeksi H-42)</h3>
+              <div class="overflow-x-auto table-shell">
+                <table class="w-full text-left border-collapse logbook-table">
+                  <thead>
+                    <tr>
+                      <th>Parameter Kinerja</th>
+                      <th class="text-right">Target Standar PT. MBS (H-42)</th>
+                      <th class="text-right">Capaian / Proyeksi Kandang</th>
+                      <th class="text-center">Keterangan / Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rhppTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Blok Pengesahan Tanda Tangan (4 Kolom Bawah) -->
+            <div class="pt-4 border-t border-[#E2E8F0] space-y-3">
+              <p class="text-xs text-[#64748B] m-0">Lembar rekapitulasi ini disiapkan untuk verifikasi tutup buku kemitraan PT. Maysura Berkah Sejahtera.</p>
+              <div class="rhpp-sign-grid pt-2 text-center text-xs">
+                <div class="flex flex-col justify-between min-h-[110px]">
+                  <div class="font-medium text-[#475569]">Administrasi</div>
+                  <div>
+                    <div class="border-b border-[#94A3B8] w-4/5 mx-auto mb-1.5"></div>
+                    <div class="font-semibold text-[#0F172A]">Rospita</div>
+                  </div>
+                </div>
+                <div class="flex flex-col justify-between min-h-[110px]">
+                  <div class="font-medium text-[#475569]">PPL Lapangan</div>
+                  <div>
+                    <div class="border-b border-[#94A3B8] w-4/5 mx-auto mb-1.5"></div>
+                    <div class="font-semibold text-[#0F172A]">Hamdan</div>
+                  </div>
+                </div>
+                <div class="flex flex-col justify-between min-h-[110px]">
+                  <div class="font-medium text-[#475569]">Peternak Mitra</div>
+                  <div>
+                    <div class="border-b border-[#94A3B8] w-4/5 mx-auto mb-1.5"></div>
+                    <div class="font-semibold text-[#0F172A]">Armi A.</div>
+                  </div>
+                </div>
+                <div class="flex flex-col justify-between min-h-[110px]">
+                  <div class="font-medium text-[#475569]">Kepala Unit</div>
+                  <div>
+                    <div class="border-b border-[#94A3B8] w-4/5 mx-auto mb-1.5"></div>
+                    <div class="font-semibold text-[#0F172A]">Muh. Rusdiansyah</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT MODULAR APLIKASI -->
+  <script src="assets/js/data.js?v=3.3"></script>
+  <script src="assets/js/analytics.js?v=3.3"></script>
+  <script src="assets/js/charts.js?v=3.3"></script>
+  <script src="assets/js/app.js?v=3.3"></script>
+</body>
+</html>

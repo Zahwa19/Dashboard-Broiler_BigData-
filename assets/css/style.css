@@ -1,0 +1,568 @@
+/**
+ * PT. MAYSURA BERKAH SEJAHTERA - BROILER DASHBOARD
+ * assets/css/style.css
+ *
+ * Daftar Isi:
+ * 1. :root & CSS Variables
+ * 2. Reset & Tipografi Global
+ * 3. Layout Utama (Portal Login, Sidebar, Header Sticky, Kontainer Utama)
+ * 4. Komponen Kartu (KPI Cards, Chart Cards, Kotak Penjelasan, Badge Status)
+ * 5. Tabel & Form (Logbook 42 Hari, Standar Acuan, OVK & Vaksin, RHPP)
+ * 6. Media Queries & Aturan Cetak (@media print)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ========================================================= */
+/* 1. :ROOT & CSS VARIABLES                                  */
+/* ========================================================= */
+:root {
+  --bg-canvas: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --border-soft: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --brand-primary: #78350F;
+  --brand-hover: #5C280B;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ========================================================= */
+/* 2. RESET & TIPOGRAFI GLOBAL                               */
+/* ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ========================================================= */
+/* 3. LAYOUT UTAMA (LOGIN, SIDEBAR, HEADER STICKY, KONTEN)   */
+/* ========================================================= */
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+#mainAppLayout {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+}
+
+#sidebarNav {
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  flex-shrink: 0;
+  background-color: var(--surface-card);
+  border-right: 1px solid var(--border-subtle);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main-content-wrapper {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  overflow-x: clip;
+}
+
+.sticky-top-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(248, 250, 252, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sidebar-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+
+.sidebar-nav-btn:hover {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.sidebar-nav-btn.sidebar-item-active,
+.sidebar-nav-btn.sidebar-item-active:hover {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(120, 53, 15, 0.2);
+}
+
+.sidebar-nav-btn.sidebar-item-active svg,
+.sidebar-nav-btn.sidebar-item-active span {
+  color: #FFFFFF;
+}
+
+.pill-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chart-tab-btn,
+.week-tab-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.chart-tab-btn:hover,
+.week-tab-btn:hover {
+  background-color: var(--surface-muted);
+  border-color: #CBD5E1;
+  color: var(--text-primary);
+}
+
+.chart-tab-btn.active-tab,
+.week-tab-btn.active-tab {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(120, 53, 15, 0.2);
+}
+
+/* ========================================================= */
+/* 4. KOMPONEN KARTU (KPI, GRAFIK, PENJELASAN, BADGE)        */
+/* ========================================================= */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  transition: all 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: #CBD5E1;
+}
+
+.kpi-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpi-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-icon-emerald {
+  background-color: #ECFDF5;
+  color: #059669;
+}
+
+.kpi-icon-amber {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.kpi-icon-blue {
+  background-color: #EFF6FF;
+  color: #2563EB;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.35;
+  padding-top: 2px;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value-unit {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-badge-emerald {
+  background-color: #ECFDF5;
+  color: #047857;
+}
+
+.kpi-badge-amber {
+  background-color: #FFFBEB;
+  color: #B45309;
+}
+
+.kpi-badge-rose {
+  background-color: #FFF1F2;
+  color: #BE123C;
+}
+
+.kpi-badge-neutral {
+  background-color: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.cycle-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cycle-status-active {
+  background-color: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.cycle-status-archive {
+  background-color: var(--surface-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #10B981;
+  display: inline-block;
+  animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.chart-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chart-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.06);
+}
+
+.chart-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  height: 260px;
+  min-height: 260px;
+  width: 100%;
+}
+
+.chart-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+}
+
+.chart-explanation-box {
+  background-color: var(--bg-canvas);
+  border-top: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ========================================================= */
+/* 5. TABEL & FORM (LOGBOOK, STANDAR ACUAN, OVK, RHPP)       */
+/* ========================================================= */
+.table-shell {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.logbook-table th {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background-color: var(--surface-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.logbook-table td {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease;
+}
+
+.logbook-table tbody tr:hover td {
+  background-color: var(--bg-canvas);
+}
+
+.logbook-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.logbook-cell-auto {
+  background-color: var(--bg-canvas);
+  color: #334155;
+  font-weight: 600;
+}
+
+.recording-cell-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.recording-cell-input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.12);
+}
+
+.rhpp-sign-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ========================================================= */
+/* 6. MEDIA QUERIES & ATURAN CETAK (@media print)            */
+/* ========================================================= */
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  #mainAppLayout {
+    flex-direction: column;
+  }
+
+  #sidebarNav {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .rhpp-sign-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .no-print,
+  #portalLoginView,
+  #sidebarNav {
+    display: none !important;
+  }
+
+  #mainAppLayout {
+    display: block !important;
+  }
+
+  .main-content-wrapper {
+    width: 100% !important;
+  }
+
+  .rhpp-sign-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .rhpp-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
